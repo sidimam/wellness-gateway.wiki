@@ -17,3 +17,4 @@ Static assets are served with `Cache-Control: no-store` and versioned URLs (`?v=
 - `go test ./...` (engine rules, attempts, summary, people DB, Telegram, mywellness client).
 - Web UI against fake data: `python3 scripts/mockui.py` → http://localhost:8599 (log in with anything): Lezioni (today's ended classes, click → participants), Persone (member card, photo zoom, member → class → member → "← Indietro"), Prenotazioni ("Prenoto … e alle …"), Impostazioni ("Anche alle", Telegram button).
 - iOS app in the simulator against the same mock: Debug build launched with `-mockGateway http://localhost:8599`.
+- The mock must return every field the app decodes: a missing field shows "Non è stato possibile leggere i dati perché non sono presenti" in the app. When the gateway adds a field the app requires, add it to `scripts/mockui.py` too.
