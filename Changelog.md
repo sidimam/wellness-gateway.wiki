@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (2026-11-30, no new image, commit 2ff7e78)
+- Docs: README and Installation point to the iOS app's **Headers** page (since app build 26) for the Cloudflare Access service token.
 - **Mock API aligned with the iOS app**: `scripts/mockui.py` now returns every field the app decodes. Three responses were incomplete (`tracked` of a class, `priorityNotifications` in `/settings`, `facilityId`/`trend` in `/people/leaderboard`), so the app in the simulator showed "Non è stato possibile leggere i dati perché non sono presenti" (Swift's error for a missing field). The real gateway was not affected; the container is unchanged (v0.2.13).
 - New test: a class without recorded participants returns `"participants": []`, never `null`.
 
