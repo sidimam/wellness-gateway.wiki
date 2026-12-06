@@ -4,7 +4,8 @@
 1. Docker → **Add Container** → *Template repositories* → add `https://github.com/sidimam/wellness-gateway` → pick **wellness-gateway**.
 2. Port `8585`, appdata `/mnt/user/appdata/wellness-gateway`, **Public URL** = the address the iPhone uses (e.g. `https://booking.example.com`).
 3. Push: copy the APNs `.p8` key to the appdata folder as `AuthKey_APNS.p8` and set **APNs key id**.
-4. Apply → open the Web UI → **walkthrough**: create the administrator, add the mywellness profiles (login is verified immediately), check push, connect the app.
+4. *Extra Parameters* (advanced view) come from the template: `--security-opt no-new-privileges:true --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --memory=256m`. The container starts as root only to fix `/config` ownership, then runs as 99:100; the image has its own health check (no `--health-cmd`).
+5. Apply → open the Web UI → **walkthrough**: create the administrator, add the mywellness profiles (login is verified immediately), check push, connect the app.
 
 ## Docker Compose
 See `docker-compose.yml` in the repository.
